@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #F6F4EE;
+  --bg-paper-elevated: #FCFBF7;
+  --forest-deep: #1E463A;
+  --forest-moss: #4A7C59;
+  --forest-sage: #D8E4DC;
+  --gold-accent: #D49A3A;
+  --gold-soft: #F7E8C7;
+  --text-primary: #1F2924;
+  --text-muted: #5C6B63;
+  --border-subtle: #D5DDD7;
+
+  /* Rarity card tokens */
+  --card-normal-bg: #FCFBF7;
+  --card-normal-border: #B8C7BE;
+  --card-magic-bg: #F0F7FC;
+  --card-magic-border: #3B82B6;
+  --card-rare-bg: #FDF8EC;
+  --card-rare-border: #D49A3A;
+}
+
+@layer base {
+  html {
+    font-family: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-paper);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-paper);
+    background-image:
+      radial-gradient(ellipse 75% 48% at 50% -10%, rgba(74, 124, 89, 0.14), transparent 70%),
+      radial-gradient(ellipse 45% 40% at 88% 12%, rgba(212, 154, 58, 0.11), transparent 65%),
+      radial-gradient(ellipse 50% 45% at 10% 85%, rgba(30, 70, 58, 0.08), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2.5px solid var(--forest-deep);
+    outline-offset: 2px;
+  }
+}
+
+/* Native <dialog> modal scroll containment (modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(24, 41, 34, 0.56);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rarity surface styling */
+.card-normal {
+  background-color: var(--card-normal-bg);
+  border: 1.5px solid var(--card-normal-border);
+  box-shadow: 0 4px 14px rgba(31, 41, 36, 0.06), 0 1px 2px rgba(31, 41, 36, 0.04);
+}
+
+.card-magic {
+  background-color: var(--card-magic-bg);
+  border: 2px solid var(--card-magic-border);
+  box-shadow:
+    0 6px 20px rgba(59, 130, 182, 0.14),
+    0 1px 3px rgba(31, 41, 36, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.card-rare {
+  background-color: var(--card-rare-bg);
+  border: 2.5px solid var(--card-rare-border);
+  box-shadow:
+    0 10px 28px rgba(212, 154, 58, 0.22),
+    0 2px 6px rgba(31, 41, 36, 0.08),
+    inset 0 0 0 3px var(--card-rare-bg),
+    inset 0 0 0 4.5px rgba(212, 154, 58, 0.58);
+}
+
+/* Subtle Magic ripple sheen */
+@keyframes magic-sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.magic-ripple-overlay {
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(135, 197, 240, 0.32) 48%,
+    rgba(255, 255, 255, 0.55) 54%,
+    transparent 78%
+  );
+  animation: magic-sheen 4.8s ease-in-out infinite;
+}
+
+/* Rare gold shimmer sweep */
+@keyframes rare-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.7;
+  }
+  45% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.rare-shimmer-overlay {
+  background: linear-gradient(
+    108deg,
+    transparent 22%,
+    rgba(247, 224, 156, 0.42) 44%,
+    rgba(255, 251, 232, 0.85) 52%,
+    rgba(212, 154, 58, 0.3) 60%,
+    transparent 80%
+  );
+  animation: rare-shimmer 3.6s ease-in-out infinite;
+}
+
+/* 3D card flip helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Subtle paper texture dots */
+.paper-texture {
+  background-image: radial-gradient(rgba(30, 70, 58, 0.045) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magic-ripple-overlay,
+  .rare-shimmer-overlay {
+    animation: none;
+    opacity: 0;
+  }
+}
